@@ -217,3 +217,29 @@ No battery in v1.
   Tracks; all owned by the maintainer, so tested. SMK-25 II when available.
 - **Not taken:** fm1buddy's FM-1 firmware catalogue and flashing (binaries for the FM-1's JieLi CPU, they do not run
   on the P4) and its LVGL UI (320×240).
+
+## D22. Mapping by MIDI learn on the touch screen
+
+- **Edit one control:** tap a control on the FM-1 image on the display; it blinks; move or press the control on the
+  keyboard; done. Tapping it again and moving something else replaces only that assignment.
+- **First-time wizard:** for a controller with no map, the module offers a wizard that blinks the FM-1 controls one
+  by one; move the control you want for each; the module encoder skips a control (it keeps its old assignment).
+  The map is saved as CSV at the end (D5a).
+- **Automatic, no user knowledge of MIDI needed:**
+  - keys are never mapped: notes pass straight through;
+  - the controller is recognised by its USB name and its map loads on connect;
+  - maps for known controllers ship with the module;
+  - the control type is detected from what it sends: pots (absolute, with dead stops) get soft takeover, relative
+    encoders are used as they are; Launchkey MK4 is switched to DAW mode for relative encoders (D5a).
+- **On screen:** a blinking control and one short line of text from `lang/`. No animations or videos in v1.
+
+## D23. Port target decided by comparing fm1-dock and Felucca first
+
+- **Decision:** before any firmware porting starts, compare the hardware interfaces of
+  [fm1-dock](https://github.com/joakimeriksson/fm1-dock) (module API, GPL-3.0) and Felucca's BSP: size, how deep each
+  reaches into the hardware, effort to provide it on the P4.
+- **Why:** porting fm1-dock's module API would make every open-source fm1-dock module (already 30+ synths) build for
+  the P4, instead of one firmware. It also fits the SD firmware selector (D21).
+- **Not an option:** emulating the FM-1 (fm1-emu) on the P4. Even with a JIT on Apple silicon, firmwares run only
+  about 1–6× real time, some below; the 360 MHz P4 is far slower. Native ports stay the approach (D1).
+- **Output:** a short comparison in `docs/`, then the choice recorded as a decision.

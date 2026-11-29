@@ -210,3 +210,29 @@ Vo v1 bez batérie.
   Circuit Tracks; všetky má správca, takže otestované. SMK-25 II, keď bude k dispozícii.
 - **Nepreberá sa:** katalóg a flashovanie firmvérov FM-1 z fm1buddy (binárky pre JieLi procesor FM-1, na P4 nebežia)
   ani jeho LVGL rozhranie (320×240).
+
+## D22. Mapovanie cez MIDI learn na dotykovej obrazovke
+
+- **Úprava jedného prvku:** ťukni na prvok na obraze FM-1 na displeji; začne blikať; pohni alebo stlač prvok na
+  klaviatúre; hotovo. Opätovné ťuknutie a pohyb niečím iným nahradí len toto priradenie.
+- **Prvotný sprievodca:** pri ovládači bez mapy modul ponúkne sprievodcu, ktorý postupne rozbliká prvky FM-1; ku
+  každému pohni prvkom, ktorý chceš; enkóder modulu prvok preskočí (ostane staré priradenie). Na konci sa mapa
+  uloží ako CSV (D5a).
+- **Automaticky, bez znalosti MIDI:**
+  - klávesy sa nikdy nemapujú: noty idú priamo;
+  - ovládač sa rozpozná podľa USB mena a jeho mapa sa nahrá po pripojení;
+  - mapy pre známe ovládače sú súčasťou modulu;
+  - typ prvku sa zistí z toho, čo posiela: potenciometre (absolútne, s dorazom) dostanú soft takeover, relatívne
+    enkódery sa použijú priamo; Launchkey MK4 sa prepne do DAW režimu kvôli relatívnym enkóderom (D5a).
+- **Na obrazovke:** blikajúci prvok a jedna krátka veta z `lang/`. Vo v1 žiadne animácie ani videá.
+
+## D23. Cieľ portovania sa určí porovnaním fm1-dock a Felucca
+
+- **Rozhodnutie:** pred začiatkom portovania firmvéru porovnať hardvérové rozhrania
+  [fm1-dock](https://github.com/joakimeriksson/fm1-dock) (API modulov, GPL-3.0) a BSP Felucca: veľkosť, ako hlboko
+  siahajú do hardvéru, náročnosť ich poskytnutia na P4.
+- **Prečo:** port API modulov fm1-dock by sprístupnil pre P4 každý open-source modul fm1-dock (už 30+ syntezátorov)
+  namiesto jedného firmvéru. Zapadá aj do výberu firmvéru zo SD (D21).
+- **Nie je možnosť:** emulácia FM-1 (fm1-emu) na P4. Aj s JIT na Apple Silicon bežia firmvéry len asi 1–6× reálny
+  čas, niektoré menej; P4 s 360 MHz je oveľa pomalší. Ostávajú natívne porty (D1).
+- **Výstup:** krátke porovnanie v `docs/`, potom voľba zapísaná ako rozhodnutie.
