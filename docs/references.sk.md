@@ -22,3 +22,5 @@ ani CERN-OHL-S.
 | RGB LED modul KY-016 | [iotguider.in – KY-016](https://iotguider.in/arduino/rgb-3-color-led-module-ky-016-arduino/) |
 | fm1buddy: ESP32-S3 doplnok k skutočnému FM-1 (prepínač firmvéru, USB MIDI hub, pravidlá mapovania, clock, arpeggiátor; GPL-3.0-only) | [konsumer/fm1buddy](https://github.com/konsumer/fm1buddy), [stránka](https://konsumer.js.org/fm1buddy/) |
 | Big Screen: framebuffer cez USB MIDI SysEx (MIT) | `lib/fm1core/src/bigscreen.h` vo fm1buddy, z [konsumer/foma](https://github.com/konsumer/foma) |
+| fm1-dock: jeden firmvér FM-1 so syntezátormi ako modulmi vo flash slotoch (GPL-3.0, na základe Dinghy) | [joakimeriksson/fm1-dock](https://github.com/joakimeriksson/fm1-dock) |
+| fm1-emu: emulátor FM-1, spúšťa firmvéry bez úprav (MIT); `crates/fm1-map`: MIDI ovládač ako panel, MIDI learn | [joakimeriksson/fm1-emu](https://github.com/joakimeriksson/fm1-emu) |

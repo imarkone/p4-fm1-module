@@ -22,3 +22,5 @@ under GPL-3.0 or CERN-OHL-S.
 | KY-016 RGB LED module | [iotguider.in – KY-016](https://iotguider.in/arduino/rgb-3-color-led-module-ky-016-arduino/) |
 | fm1buddy: ESP32-S3 companion for a real FM-1 (firmware switcher, USB MIDI hub, mapping rules, clock, arpeggiator; GPL-3.0-only) | [konsumer/fm1buddy](https://github.com/konsumer/fm1buddy), [page](https://konsumer.js.org/fm1buddy/) |
 | Big Screen: framebuffer over USB MIDI SysEx (MIT) | `lib/fm1core/src/bigscreen.h` in fm1buddy, from [konsumer/foma](https://github.com/konsumer/foma) |
+| fm1-dock: one FM-1 firmware with synths as modules in flash slots (GPL-3.0, based on Dinghy) | [joakimeriksson/fm1-dock](https://github.com/joakimeriksson/fm1-dock) |
+| fm1-emu: FM-1 emulator, runs firmwares unchanged (MIT); `crates/fm1-map`: MIDI controller as the panel, MIDI learn | [joakimeriksson/fm1-emu](https://github.com/joakimeriksson/fm1-emu) |
