@@ -212,7 +212,8 @@ No battery in v1.
 - **Storage:** one CSV file per controller (`mapping/<controller>.csv`), columns following fm1buddy's rule fields
   (from, channel, type, number or range → to, channel, type, number, transpose, velocity). A converter reads and
   writes fm1buddy's `midimap.txt` format so existing community maps can be used.
-- **Shipped maps:** Launchkey Mini and Launchkey (owned by the maintainer, so tested), Novation Circuit Tracks;
-  SMK-25 II when available.
+- **Shipped maps:** Launchkey Mini 25 MK3 (pots: soft takeover), Launchkey 37 MK4 (endless encoders that send
+  absolute 0–127 in custom mode: the DAW-mode relative output is the target), Korg modwave, Novation Circuit
+  Tracks; all owned by the maintainer, so tested. SMK-25 II when available.
 - **Not taken:** fm1buddy's FM-1 firmware catalogue and flashing (binaries for the FM-1's JieLi CPU, they do not run
   on the P4) and its LVGL UI (320×240).

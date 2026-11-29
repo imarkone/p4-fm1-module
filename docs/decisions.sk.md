@@ -205,7 +205,8 @@ Vo v1 bez batérie.
 - **Ukladanie:** jeden CSV súbor na ovládač (`mapping/<ovládač>.csv`), stĺpce podľa polí pravidiel fm1buddy
   (odkiaľ, kanál, typ, číslo alebo rozsah → kam, kanál, typ, číslo, transpozícia, velocity). Konvertor číta
   a zapisuje formát `midimap.txt` z fm1buddy, aby sa dali použiť existujúce mapy z komunity.
-- **Dodávané mapy:** Launchkey Mini a Launchkey (má ich správca, takže otestované), Novation Circuit Tracks;
-  SMK-25 II, keď bude k dispozícii.
+- **Dodávané mapy:** Launchkey Mini 25 MK3 (potenciometre: soft takeover), Launchkey 37 MK4 (nekonečné enkódery,
+  ktoré v custom režime posielajú absolútne 0–127: cieľom je relatívny výstup DAW režimu), Korg modwave, Novation
+  Circuit Tracks; všetky má správca, takže otestované. SMK-25 II, keď bude k dispozícii.
 - **Nepreberá sa:** katalóg a flashovanie firmvérov FM-1 z fm1buddy (binárky pre JieLi procesor FM-1, na P4 nebežia)
   ani jeho LVGL rozhranie (320×240).
