@@ -1,0 +1,33 @@
+gpio,header,header_pin,function,direction,connects_to,stage,notes
+GPIO21,P6,11,I2S_MCLK,out,PCM5102A SCK + PCM1808 SCK,1,12.288 MHz at 48 kHz (256 fs)
+GPIO22,P6,12,I2S_BCLK,out,PCM5102A BCK + PCM1808 BCK,1,P4 is I2S clock master
+GPIO20,P6,13,I2S_WS,out,PCM5102A LCK + PCM1808 LRC,1,GPIO28 of the 4.3 board is Ethernet RMII here
+GPIO5,P6,16,I2S_DOUT,out,PCM5102A DIN,1,
+GPIO4,P6,18,I2S_DIN,in,PCM1808 OUT,1,
+GPIO47,P6,37,ENC_A,in,EC11 A,1,internal pull-up
+GPIO54,P6,32,ENC_B,in,EC11 B,1,internal pull-up; GPIO52 of the 4.3 board is Ethernet RMII here
+GPIO48,P6,33,ENC_SW,in,EC11 switch,1,internal pull-up; hold at boot = safe mode
+GPIO32,P6,26,LED_R,out,RGB LED red (series resistor),1,LEDC PWM
+GPIO33,P6,29,LED_G,out,RGB LED green (series resistor),1,LEDC PWM
+GPIO26,P6,31,LED_B,out,RGB LED blue (series resistor),1,LEDC PWM
+GPIO46,P6,36,MIDI_TX,out,TRS MIDI OUT,2,
+GPIO27,P6,38,MIDI_RX,in,TRS MIDI IN (H11L1),2,
+USB_HS,USB-A,-,USB_HOST,bidir,MIDI keyboard,1,onboard USB-A sockets with 5 V from VCC_5V through a DIO7003 switch; jumper H3 selects the direct port or the CH334F hub
+GPIO23,P6,7,spare,,,,free
+GPIO6,P6,15,spare,,,,free
+GPIO0,P6,23,spare,,,,free
+GPIO1,P6,22,spare,,,,free
+GPIO2,P6,21,spare,,,,free
+GPIO3,P6,19,spare,,,,free
+GPIO45,P6,40,avoid,,,,not allocated
+GPIO7,P6,3,I2C_SDA,bidir,onboard ES8311 + display touch,onboard,do not use for anything else
+GPIO8,P6,5,I2C_SCL,out,onboard ES8311 + display touch,onboard,do not use for anything else
+GPIO37,P6,8,UART0_TXD,out,onboard USB-UART (serial log),onboard,console; strapping pin
+GPIO38,P6,10,UART0_RXD,in,onboard USB-UART (serial log),onboard,console; strapping pin
+GPIO36,P6,24,avoid,,,,strapping pin
+GPIO53,P6,35,PA_CTRL,out,onboard NS4150B speaker amplifier,onboard,on the header but used onboard
+GPIO24,P6,27,avoid,,,,USB1P1_N (USB 1.1 Type-C port)
+GPIO25,P6,28,avoid,,,,USB1P1_P (USB 1.1 Type-C port)
+GPIO9-13,-,-,I2S_CODEC,,onboard ES8311 (MCLK 13; SCLK 12; LRCK 10; DSDIN 9; ASDOUT 11),onboard,not on the header
+GPIO28-31;34;35;49-52,-,-,ETH_RMII,,onboard IP101 Ethernet PHY,onboard,not on the header
+GPIO39-44,-,-,SDMMC,,onboard microSD,onboard,not on the header

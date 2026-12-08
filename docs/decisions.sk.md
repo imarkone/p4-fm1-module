@@ -257,3 +257,15 @@ Vo v1 bez batérie.
   hlasov, nie nový port.
 - **Východisko sa rozhodne neskôr:** od nuly alebo GPL-3.0 wavetable firmvér (Carnac OS, Selva1) ako základ;
   zvolí sa po benchmarku počtu hlasov na doske.
+
+## D25. Vývojárska zostava na ESP32-P4-Module-DEV-KIT s 5" DSI displejom (dočasne)
+
+- **Prečo:** dodanie 4,3" dosky (D18) sa posunulo približne na 12. januára 2027. Aby sa sviatky dali využiť na
+  portovanie, vývojárska zostava používa diely skladom na Slovensku (elecom.sk): ESP32-P4-Module-DEV-KIT (základná
+  sada) a displej Waveshare 5-DSI-TOUCH-B, 5", 720×1280. Cieľovou doskou ostáva D18; nič iné sa neprerába.
+- **Displej:** 720×1280 zobrazí obrazovku FM-1 (240×240) presne 3× (720×720) a ostane pruh 560×720.
+- **Piny:** [pinmap-devkit.csv](pinmap-devkit.csv), overené podľa oficiálnej schémy. Rovnaké funkcie ako
+  [pinmap.csv](pinmap.csv); I2S WS, enkóder B, LED G/B a MIDI RX sa presúvajú, lebo GPIO28–31, 34, 35 a 49–52 sú na
+  tejto doske Ethernet. Firmvér berie piny z konfigurácie pre každú dosku, takže obe dosky majú jeden kód.
+- **USB host:** vlastné USB-A zásuvky dosky dávajú 5 V, preto pre túto zostavu netreba USB-A pigtail.
+- **Napájanie:** displej berie 5 V zo 40-pinového konektora (piny 2/4, GND 6), spolu s modulom PCM5102.

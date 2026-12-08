@@ -264,3 +264,15 @@ No battery in v1.
   limit, not a new port.
 - **Start point decided later:** from scratch, or a GPL-3.0 wavetable firmware (Carnac OS, Selva1) as a base;
   chosen after a voice-count benchmark on the board.
+
+## D25. Developer build on ESP32-P4-Module-DEV-KIT with a 5" DSI display (temporary)
+
+- **Why:** delivery of the 4.3" board (D18) was pushed to about 12 January 2027. To use the holidays for porting,
+  the developer build uses parts in stock in Slovakia (elecom.sk): ESP32-P4-Module-DEV-KIT (base kit) and the
+  Waveshare 5-DSI-TOUCH-B display, 5", 720×1280. D18 stays the target board; nothing else is reworked.
+- **Display:** 720×1280 shows the FM-1 screen (240×240) at an exact 3× (720×720), leaving a 560×720 strip.
+- **Pins:** [pinmap-devkit.csv](pinmap-devkit.csv), checked against the official schematic. Same functions as
+  [pinmap.csv](pinmap.csv); I2S WS, encoder B, LED G/B and MIDI RX move because GPIO28–31, 34, 35 and 49–52 are
+  Ethernet on this board. Firmware takes pins from a per-board config, so both boards share one code base.
+- **USB host:** the board's own USB-A sockets supply 5 V, so no USB-A pigtail is needed for this build.
+- **Power:** the display takes 5 V from the 40-pin header (pins 2/4, GND 6), shared with the PCM5102 module.
