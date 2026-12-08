@@ -243,3 +243,24 @@ No battery in v1.
 - **Not an option:** emulating the FM-1 (fm1-emu) on the P4. Even with a JIT on Apple silicon, firmwares run only
   about 1–6× real time, some below; the 360 MHz P4 is far slower. Native ports stay the approach (D1).
 - **Output:** a short comparison in `docs/`, then the choice recorded as a decision.
+
+## D24. Native P4 synth engine (future phase): portable and scalable from the first line
+
+- **Status:** future phase, after the port (D23), audio path and MIDI work. Nothing is written before that.
+- **Idea:** a native wavetable engine with a modwave-like architecture (two wavetable oscillators per voice with
+  position morphing, multimode filter, envelopes, LFOs, mod matrix, per-step parameter lanes, an XY pad on the
+  touch screen, effects). Selected in the SD firmware selector (D21) next to the ported FM-1 firmwares. It does not
+  run on the FM-1 or in RemoteFM1.
+- **Not a modwave clone:** the modwave runs on a Raspberry Pi Compute Module 3 (4× Cortex-A53), which is several
+  times faster than the P4, so fewer voices and simpler effects. Korg's wavetables are not used; users load their
+  own WAV wavetables from SD into PSRAM.
+- **Rules, binding from the first line:**
+  1. Voice count is a parameter, not a constant: the voice manager adapts to the CPU (configured per target, or
+     measured at start-up).
+  2. The DSP core does not depend on P4 peripherals (I2S, display, pins); a thin platform layer connects it. The
+     same core builds for another chip and on a PC for tests.
+  3. No chip-specific optimisation in the core without a plain C fallback (e.g. P4 SIMD).
+- **Why:** a faster future Espressif chip (none announced as of 2026-12) then means rebuild and raise the voice
+  limit, not a new port.
+- **Start point decided later:** from scratch, or a GPL-3.0 wavetable firmware (Carnac OS, Selva1) as a base;
+  chosen after a voice-count benchmark on the board.

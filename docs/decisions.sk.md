@@ -236,3 +236,24 @@ Vo v1 bez batérie.
 - **Nie je možnosť:** emulácia FM-1 (fm1-emu) na P4. Aj s JIT na Apple Silicon bežia firmvéry len asi 1–6× reálny
   čas, niektoré menej; P4 s 360 MHz je oveľa pomalší. Ostávajú natívne porty (D1).
 - **Výstup:** krátke porovnanie v `docs/`, potom voľba zapísaná ako rozhodnutie.
+
+## D24. Natívny syntetizačný engine pre P4 (budúca fáza): prenosný a škálovateľný od prvého riadku
+
+- **Stav:** budúca fáza, až po porte (D23), audio ceste a MIDI. Dovtedy sa nič nepíše.
+- **Myšlienka:** natívny wavetable engine s architektúrou podobnou modwave (dva wavetable oscilátory na hlas s
+  morfovaním pozície, multimode filter, obálky, LFO, modulačná matica, stopy parametrov po krokoch, XY pad na
+  dotykovom displeji, efekty). Vyberá sa vo výbere firmvéru zo SD (D21) vedľa portovaných firmvérov FM-1. Nebeží
+  na FM-1 ani v RemoteFM1.
+- **Nie klon modwave:** modwave beží na Raspberry Pi Compute Module 3 (4× Cortex-A53), ktorý je niekoľkonásobne
+  rýchlejší ako P4, preto menej hlasov a jednoduchšie efekty. Wavetables od Korgu sa nepoužijú; užívateľ si nahrá
+  vlastné WAV wavetables zo SD do PSRAM.
+- **Pravidlá, záväzné od prvého riadku:**
+  1. Počet hlasov je parameter, nie konštanta: voice manager sa prispôsobí CPU (nastavené pre cieľ alebo zmerané pri
+     štarte).
+  2. DSP jadro nezávisí od periférií P4 (I2S, displej, piny); spája ich tenká platformová vrstva. To isté jadro sa
+     preloží pre iný čip aj na PC na testy.
+  3. Žiadna optimalizácia viazaná na čip v jadre bez záložnej verzie v čistom C (napr. SIMD P4).
+- **Prečo:** rýchlejší budúci čip Espressif (k 2026-12 žiadny ohlásený) potom znamená prekompilovať a zvýšiť limit
+  hlasov, nie nový port.
+- **Východisko sa rozhodne neskôr:** od nuly alebo GPL-3.0 wavetable firmvér (Carnac OS, Selva1) ako základ;
+  zvolí sa po benchmarku počtu hlasov na doske.
