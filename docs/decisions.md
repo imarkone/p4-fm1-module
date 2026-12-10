@@ -276,3 +276,6 @@ No battery in v1.
   Ethernet on this board. Firmware takes pins from a per-board config, so both boards share one code base.
 - **USB host:** the board's own USB-A sockets supply 5 V, so no USB-A pigtail is needed for this build.
 - **Power:** the display takes 5 V from the 40-pin header (pins 2/4, GND 6), shared with the PCM5102 module.
+- **Update 2026-12-10:** the 4.3" boards arrived on time after all. Development continues on the DEV-KIT with the
+  5" display as the single bench board; the 4.3" board (D18) is used later to verify the same firmware on the target
+  hardware and to design the carrier and enclosure. Stage 1 module sets exist for both boards.

@@ -269,3 +269,6 @@ Vo v1 bez batérie.
   tejto doske Ethernet. Firmvér berie piny z konfigurácie pre každú dosku, takže obe dosky majú jeden kód.
 - **USB host:** vlastné USB-A zásuvky dosky dávajú 5 V, preto pre túto zostavu netreba USB-A pigtail.
 - **Napájanie:** displej berie 5 V zo 40-pinového konektora (piny 2/4, GND 6), spolu s modulom PCM5102.
+- **Aktualizácia 2026-12-10:** 4,3" dosky napokon prišli načas. Vývoj pokračuje na DEV-KIT s 5" displejom ako jedinej
+  pracovnej doske; 4,3" doska (D18) sa použije neskôr na overenie toho istého firmvéru na cieľovom hardvéri a na návrh
+  carrieru a krabice. Sady modulov pre 1. etapu sú pre obe dosky.
