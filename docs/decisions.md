@@ -279,3 +279,16 @@ No battery in v1.
 - **Update 2026-12-10:** the 4.3" boards arrived on time after all. Development continues on the DEV-KIT with the
   5" display as the single bench board; the 4.3" board (D18) is used later to verify the same firmware on the target
   hardware and to design the carrier and enclosure. Stage 1 module sets exist for both boards.
+
+## D26. Toolchain and agent workflow
+
+- **Framework:** ESP-IDF v5.5.4 (the board's ESP32-P4NRW32X is chip revision v3.x, which needs ESP-IDF v5.5.3+;
+  Waveshare recommends v5.5.1–v5.5.4). Not Arduino: Waveshare lists Arduino support for the P4 as limited, and all
+  vendor display/USB examples are ESP-IDF.
+- **Dev machine:** a dedicated Windows 11 sandbox laptop; the maintainer only does physical tests and feedback.
+- **Agents:** Claude Code (Opus) plans, splits work and reviews against `CLAUDE.md` and this file; OpenAI Codex CLI
+  does the bulk implementation, build, flash and log reading, called by Claude Code through Codex's own MCP server
+  (`codex mcp-server`). Reason: Claude Pro usage is shared between chat and Claude Code, the ChatGPT Plus Codex
+  quota is used for the heavy work. Other models (e.g. Kimi) only if both quotas run out.
+- **Token discipline:** Codex is the only MCP server at the start; every extra MCP server adds tool definitions to
+  each session's context. Token-saving tools are evaluated only after real usage is measured.

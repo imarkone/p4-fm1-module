@@ -272,3 +272,16 @@ Vo v1 bez batérie.
 - **Aktualizácia 2026-12-10:** 4,3" dosky napokon prišli načas. Vývoj pokračuje na DEV-KIT s 5" displejom ako jedinej
   pracovnej doske; 4,3" doska (D18) sa použije neskôr na overenie toho istého firmvéru na cieľovom hardvéri a na návrh
   carrieru a krabice. Sady modulov pre 1. etapu sú pre obe dosky.
+
+## D26. Nástroje a postup práce s agentmi
+
+- **Framework:** ESP-IDF v5.5.4 (ESP32-P4NRW32X na doske je revízia čipu v3.x, ktorá potrebuje ESP-IDF v5.5.3+;
+  Waveshare odporúča v5.5.1–v5.5.4). Nie Arduino: Waveshare uvádza podporu Arduina pre P4 ako obmedzenú a všetky
+  ukážky výrobcu pre displej a USB sú v ESP-IDF.
+- **Vývojový počítač:** samostatný sandbox notebook s Windows 11; správca robí len fyzické testy a pripomienky.
+- **Agenti:** Claude Code (Opus) plánuje, delí prácu a kontroluje voči `CLAUDE.md` a tomuto súboru; OpenAI Codex CLI
+  robí hlavnú implementáciu, kompiláciu, flashovanie a čítanie logov, volaný z Claude Code cez vlastný MCP server
+  Codexu (`codex mcp-server`). Dôvod: limit Claude Pro je spoločný pre chat aj Claude Code, kvóta Codexu v ChatGPT
+  Plus sa použije na ťažkú prácu. Iné modely (napr. Kimi) až keď sa minú obe kvóty.
+- **Šetrenie tokenov:** na začiatku je Codex jediný MCP server; každý ďalší MCP server pridáva popisy nástrojov do
+  kontextu každej relácie. Nástroje na šetrenie tokenov sa posúdia až po zmeraní reálnej spotreby.
